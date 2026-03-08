@@ -1,0 +1,25 @@
+# Local
+.DS_Store
+*.local
+*.log*
+
+# Dist
+node_modules
+dist/
+
+# Profile
+.rspack-profile-*/
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Sentry secrets — NEVER commit auth tokens
+.env.sentry-build-plugin
+.env.local
+.env.*.local
+
+# Env files
+.env.development
+.env.production
