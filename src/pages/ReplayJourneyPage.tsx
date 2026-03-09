@@ -62,6 +62,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Progress } from '@/components/ui/progress';
+import { Banner } from '@/components/banner';
 import { useToast } from '@/hooks/use-toast';
 
 const PRODUCTS = [
@@ -329,17 +330,14 @@ export function ReplayJourneyPage() {
 
   return (
     <div className="space-y-6 max-w-2xl">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-          <Film className="h-6 w-6 text-sentry" /> Session Replay &amp; User Journey
-        </h1>
-        <p className="text-muted-foreground mt-1">
-          Walk through a simulated 4-step checkout to see how Sentry Replay captures each
-          breadcrumb, performance span, and privacy-masked element in a full user session.
-        </p>
-      </div>
+      <Banner
+        title="Session Replay & User Journey"
+        description="Walk through a simulated 4-step checkout to see how Sentry Replay captures each breadcrumb, performance span, and privacy-masked element in a full user session."
+        icon={Film}
+        tone="violet"
+      />
 
-      <Card className={isRecording ? 'border-green-500/50' : undefined}>
+      <Card className={isRecording ? 'border-sentry/50' : undefined}>
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <CardTitle className="flex items-center gap-2 text-base">
@@ -526,18 +524,18 @@ export function ReplayJourneyPage() {
           {/* ── Step 1: Cart ────────────────────────────────────────────── */}
           {step === 1 && selectedProduct && (
             <div className="space-y-4">
-              <div className="flex items-start gap-2 rounded-md bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 p-3 text-xs">
-                <Info className="h-3.5 w-3.5 text-amber-600 mt-0.5 shrink-0" />
-                <p className="text-amber-700 dark:text-amber-300">
+              <div className="flex items-start gap-2.5 rounded-lg border border-amber-500/35 bg-amber-50/70 p-3.5 text-sm leading-relaxed dark:border-amber-500/25 dark:bg-amber-500/10">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                <p className="text-foreground">
                   The total price below has{' '}
-                  <code className="bg-amber-100 dark:bg-amber-800 px-1 rounded">data-sentry-mask</code>.
+                  <code className="rounded border border-amber-500/50 px-1.5 py-0.5 text-[11px] font-mono">data-sentry-mask</code>.
                   In the Sentry Replay viewer, that number appears as <strong>***</strong> while
                   the element&apos;s layout stays intact.
                 </p>
               </div>
 
-              <div className="border rounded-lg p-4 space-y-3">
-                <div className="flex items-center justify-between">
+              <div className="space-y-3 rounded-xl border border-border/60 bg-card/70 p-4 shadow-sm">
+                <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="font-semibold">{selectedProduct.name}</p>
                     <p className="text-sm text-muted-foreground">{selectedProduct.description}</p>
@@ -545,7 +543,7 @@ export function ReplayJourneyPage() {
                   <Badge variant="outline">1 × /mo</Badge>
                 </div>
                 <Separator />
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <p className="text-sm text-muted-foreground">
                     Total <em>(masked in replay)</em>
                   </p>
@@ -554,17 +552,17 @@ export function ReplayJourneyPage() {
                     Add this to any element whose text content is sensitive but whose
                     visual shape/position is acceptable to capture.
                   */}
-                  <p className="font-bold text-lg" data-sentry-mask="">
+                  <p className="text-lg font-bold tabular-nums" data-sentry-mask="">
                     ${selectedProduct.price}.00
                   </p>
                 </div>
               </div>
 
-              <div className="flex gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
                 <Button variant="outline" size="sm" className="gap-1" onClick={() => setStep(0)}>
                   <ArrowLeft className="h-3.5 w-3.5" /> Back
                 </Button>
-                <Button size="sm" className="gap-1" onClick={handleProceedToCheckout}>
+                <Button size="sm" className="gap-1 sm:min-w-44" onClick={handleProceedToCheckout}>
                   Proceed to Checkout <ChevronRight className="h-3.5 w-3.5" />
                 </Button>
               </div>
@@ -574,19 +572,19 @@ export function ReplayJourneyPage() {
           {/* ── Step 2: Checkout ────────────────────────────────────────── */}
           {step === 2 && selectedProduct && (
             <div className="space-y-4">
-              <div className="flex items-start gap-2 rounded-md bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 p-3 text-xs">
-                <Shield className="h-3.5 w-3.5 text-blue-600 mt-0.5 shrink-0" />
-                <p className="text-blue-700 dark:text-blue-300">
+              <div className="flex items-start gap-2.5 rounded-lg border border-cyan-500/35 bg-cyan-50/70 p-3.5 text-sm leading-relaxed dark:border-cyan-500/25 dark:bg-cyan-500/10">
+                <Shield className="mt-0.5 h-4 w-4 shrink-0 text-cyan-700 dark:text-cyan-300" />
+                <p className="text-foreground">
                   Each field uses a different replay privacy attribute. The badges show
                   exactly what Sentry Replay captures for that element.
                 </p>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-4 rounded-xl border border-border/60 bg-card/70 p-4 shadow-sm">
 
                 {/* Full Name — no attribute → visible in replay */}
                 <div className="space-y-1.5">
-                  <Label htmlFor="fullName" className="text-xs flex items-center gap-1.5">
+                  <Label htmlFor="fullName" className="flex items-center gap-1.5 text-sm font-medium">
                     Full Name
                     <Badge variant="outline" className="text-[10px] py-0 font-normal">
                       visible in replay
@@ -601,7 +599,7 @@ export function ReplayJourneyPage() {
 
                 {/* Email — data-sentry-mask → text becomes *** */}
                 <div className="space-y-1.5">
-                  <Label htmlFor="email" className="text-xs flex items-center gap-1.5">
+                  <Label htmlFor="email" className="flex items-center gap-1.5 text-sm font-medium">
                     Email
                     <Badge variant="warning" className="text-[10px] py-0 font-normal">
                       data-sentry-mask → ***
@@ -623,7 +621,7 @@ export function ReplayJourneyPage() {
 
                 {/* Shipping Address — visible */}
                 <div className="space-y-1.5">
-                  <Label htmlFor="address" className="text-xs flex items-center gap-1.5">
+                  <Label htmlFor="address" className="flex items-center gap-1.5 text-sm font-medium">
                     Shipping Address
                     <Badge variant="outline" className="text-[10px] py-0 font-normal">
                       visible in replay
@@ -636,10 +634,11 @@ export function ReplayJourneyPage() {
                   />
                 </div>
 
-                <Separator />
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                  Payment Details
-                </p>
+                <div className="rounded-md border border-border/60 bg-muted/30 px-3 py-2">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    Payment Details
+                  </p>
+                </div>
 
                 {/*
                   data-sentry-block on the wrapper div: the ENTIRE card number section
@@ -647,7 +646,7 @@ export function ReplayJourneyPage() {
                   Use this for any PCI-sensitive widget, embedded iframe, or canvas.
                 */}
                 <div className="space-y-1.5" data-sentry-block="">
-                  <Label htmlFor="cardNumber" className="text-xs flex items-center gap-1.5">
+                  <Label htmlFor="cardNumber" className="flex items-center gap-1.5 text-sm font-medium">
                     Card Number
                     <Badge variant="destructive" className="text-[10px] py-0 font-normal">
                       data-sentry-block → ▓▓▓
@@ -662,7 +661,7 @@ export function ReplayJourneyPage() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1.5" data-sentry-block="">
-                    <Label htmlFor="expiry" className="text-xs flex items-center gap-1.5">
+                    <Label htmlFor="expiry" className="flex items-center gap-1.5 text-sm font-medium">
                       Expiry
                       <Badge variant="destructive" className="text-[10px] py-0 font-normal">
                         data-sentry-block
@@ -675,7 +674,7 @@ export function ReplayJourneyPage() {
                     />
                   </div>
                   <div className="space-y-1.5" data-sentry-block="">
-                    <Label htmlFor="cvv" className="text-xs flex items-center gap-1.5">
+                    <Label htmlFor="cvv" className="flex items-center gap-1.5 text-sm font-medium">
                       CVV
                       <Badge variant="destructive" className="text-[10px] py-0 font-normal">
                         data-sentry-block
@@ -690,10 +689,9 @@ export function ReplayJourneyPage() {
                 </div>
               </div>
 
-              <Separator />
-              <div className="flex items-center justify-between text-sm">
+              <div className="flex items-center justify-between rounded-lg border border-border/60 bg-muted/30 px-3 py-2.5 text-sm">
                 <span className="text-muted-foreground">Order total</span>
-                <span className="font-bold">${selectedProduct.price}.00 / mo</span>
+                <span className="font-bold tabular-nums">${selectedProduct.price}.00 / mo</span>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-2">
@@ -706,7 +704,7 @@ export function ReplayJourneyPage() {
                 </Button>
                 {/* Success path: captureMessage + replay.flush() */}
                 <Button
-                  size="sm" className="gap-1.5 flex-1 bg-green-600 hover:bg-green-700 text-white"
+                  size="sm" className="flex-1 gap-1.5 bg-emerald-600 text-white hover:bg-emerald-700"
                   disabled={isSubmitting}
                   onClick={() => void handlePlaceOrder(false)}
                 >
@@ -731,46 +729,56 @@ export function ReplayJourneyPage() {
           {/* ── Step 3: Confirm ─────────────────────────────────────────── */}
           {step === 3 && (
             <div className="space-y-4 py-2">
-              <div className="flex flex-col items-center gap-3 text-center">
-                {outcome === 'success'
-                  ? <CheckCircle2 className="h-12 w-12 text-green-500" />
-                  : <AlertCircle className="h-12 w-12 text-destructive" />}
-                <div>
-                  <p className="text-lg font-semibold">
-                    {outcome === 'success' ? '🎉 Order Placed!' : '❌ Payment Declined'}
-                  </p>
-                  <p className="text-sm text-muted-foreground mt-1 max-w-sm">
-                    {outcome === 'success'
-                      ? <>
-                        <code>captureMessage</code> + <code>replay.flush()</code> were called.
-                        The complete journey replay is uploading to Sentry now.
-                      </>
-                      : <>
-                        <code>captureException</code> + <code>replay.flush()</code> were called.
-                        Open the error in Sentry and click the <strong>Replay</strong> tab to watch
-                        this exact session.
-                      </>
-                    }
-                  </p>
+              <div className="rounded-xl border border-border/70 bg-card p-5 shadow-sm">
+                <div className="flex flex-col items-center gap-3 text-center">
+                  {outcome === 'success'
+                    ? (
+                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15">
+                        <CheckCircle2 className="h-8 w-8 text-emerald-500" />
+                      </div>
+                    )
+                    : (
+                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-destructive/15">
+                        <AlertCircle className="h-8 w-8 text-destructive" />
+                      </div>
+                    )}
+                  <div>
+                    <p className="text-lg font-semibold">
+                      {outcome === 'success' ? '🎉 Order Placed!' : '❌ Payment Declined'}
+                    </p>
+                    <p className="mt-1 max-w-md text-sm leading-relaxed text-foreground/80 dark:text-muted-foreground">
+                      {outcome === 'success'
+                        ? <>
+                          <code className="rounded border border-border/60 bg-muted px-1 py-0.5 text-xs text-foreground">captureMessage</code> + <code className="rounded border border-border/60 bg-muted px-1 py-0.5 text-xs text-foreground">replay.flush()</code> were called.
+                          The complete journey replay is uploading to Sentry now.
+                        </>
+                        : <>
+                          <code className="rounded border border-border/60 bg-muted px-1 py-0.5 text-xs text-foreground">captureException</code> + <code className="rounded border border-border/60 bg-muted px-1 py-0.5 text-xs text-foreground">replay.flush()</code> were called.
+                          Open the error in Sentry and click the <strong>Replay</strong> tab to watch
+                          this exact session.
+                        </>
+                      }
+                    </p>
+                  </div>
                 </div>
               </div>
 
               {replayId && (
                 <div
                   className={cn(
-                    'rounded-md border p-3 text-xs space-y-1',
+                    'space-y-1.5 rounded-lg border p-3 text-sm',
                     outcome === 'success'
-                      ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800'
-                      : 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800',
+                      ? 'border-emerald-500/35 bg-emerald-50/70 dark:border-emerald-500/25 dark:bg-emerald-500/10'
+                      : 'border-destructive/35 bg-red-50/70 dark:border-destructive/25 dark:bg-destructive/10',
                   )}
                 >
                   <p className="font-semibold">
                     {outcome === 'success' ? '✓ Replay uploaded' : '⚠ Error + replay uploaded'}
                   </p>
-                  <p className="text-muted-foreground">
-                    Session ID: <code className="font-mono">{replayId}</code>
+                  <p className="leading-relaxed text-foreground/80 dark:text-muted-foreground">
+                    Session ID: <code className="rounded bg-background/70 px-1 py-0.5 font-mono text-xs">{replayId}</code>
                   </p>
-                  <p className="text-muted-foreground">
+                  <p className="leading-relaxed text-foreground/80 dark:text-muted-foreground">
                     {outcome === 'success'
                       ? 'Sentry → Replays → search this session ID.'
                       : 'Sentry → Issues → [Payment Declined error] → Replay tab.'}

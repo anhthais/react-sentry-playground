@@ -13,6 +13,7 @@ import { AlertTriangle, Bomb, Zap, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Banner } from '@/components/banner';
 import { ErrorFallback } from '@/components/common/ErrorFallback';
 import { useToast } from '@/hooks/use-toast';
 
@@ -126,13 +127,12 @@ export function ErrorDemoPage() {
 
   return (
     <div className="space-y-6 max-w-2xl">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Error Demo</h1>
-        <p className="text-muted-foreground mt-1">
-          Trigger real errors and observe them in your Sentry dashboard.
-          Each button uses a different capture mechanism.
-        </p>
-      </div>
+      <Banner
+        title="Error Demo"
+        description="Trigger real errors and observe them in your Sentry dashboard. Each button uses a different capture mechanism."
+        icon={AlertTriangle}
+        tone="red"
+      />
 
       {DEMOS.map((demo) => {
         const Icon = demo.icon;
@@ -158,7 +158,7 @@ export function ErrorDemoPage() {
                 scope.setTag('demo.error_type', 'render');
               }}
             >
-              <Card>
+              <Card className='border-red-500/20'>
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <CardTitle className="flex items-center gap-2">
@@ -179,7 +179,7 @@ export function ErrorDemoPage() {
                     <Bomb className="h-3.5 w-3.5" /> Crash component
                   </Button>
                   {renderCrash && (
-                    <Button variant="outline" size="sm" onClick={() => setRenderCrash(false)} className="gap-1.5">
+                    <Button variant="outline" size="sm" onClick={() => setRenderCrash(false)} className="gap-1.5 rounded-full">
                       <RefreshCw className="h-3.5 w-3.5" /> Reset
                     </Button>
                   )}

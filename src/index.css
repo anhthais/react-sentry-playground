@@ -4,70 +4,88 @@
    ─────────────────────────────────────────────────────────────────────────── */
 @import "tailwindcss";
 
-/* ─── shadcn/ui CSS custom properties ────────────────────────────────────────
-   These map to Tailwind utility classes via @theme inline.
+/* ─── Design tokens ──────────────────────────────────────────────────────────
+   Vibrant indigo primary + per-page accent palette.
    Naming convention: --color-<token> so Tailwind 4 picks them up automatically.
    ─────────────────────────────────────────────────────────────────────────── */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    /* Neutrals */
+    --background: 240 20% 99%;
+    --foreground: 240 10% 8%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card-foreground: 240 10% 8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
-    --radius: 0.5rem;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    --popover-foreground: 240 10% 8%;
 
-    /* Sentry brand color — used in Sentry-specific UI components */
-    --sentry: 241 53% 52%;
-    --sentry-foreground: 0 0% 98%;
+    /* Indigo primary */
+    --primary: 243 75% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 243 20% 94%;
+    --secondary-foreground: 243 40% 30%;
+    --muted: 240 15% 95%;
+    --muted-foreground: 240 10% 48%;
+    --accent: 243 20% 94%;
+    --accent-foreground: 243 40% 30%;
+
+    --destructive: 0 82% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 12% 90%;
+    --input: 240 12% 90%;
+    --ring: 243 75% 58%;
+    --radius: 0.625rem;
+
+    /* Sentry brand */
+    --sentry: 241 56% 54%;
+    --sentry-foreground: 0 0% 100%;
+
+    /* Page accent palette */
+    --accent-amber: 38 95% 54%;
+    --accent-red: 0 84% 60%;
+    --accent-cyan: 189 94% 43%;
+    --accent-emerald: 160 84% 39%;
+    --accent-purple: 270 80% 60%;
+    --accent-violet: 258 90% 66%;
   }
 
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sentry: 241 53% 65%;
-    --sentry-foreground: 0 0% 98%;
+    --background: 240 18% 7%;
+    --foreground: 240 10% 95%;
+    --card: 240 15% 10%;
+    --card-foreground: 240 10% 95%;
+    --popover: 240 15% 10%;
+    --popover-foreground: 240 10% 95%;
+
+    /* Indigo primary — slightly lighter for dark bg */
+    --primary: 243 80% 68%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 243 15% 18%;
+    --secondary-foreground: 243 40% 80%;
+    --muted: 240 12% 16%;
+    --muted-foreground: 240 8% 58%;
+    --accent: 243 15% 18%;
+    --accent-foreground: 243 40% 80%;
+
+    --destructive: 0 68% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 10% 18%;
+    --input: 240 10% 18%;
+    --ring: 243 80% 68%;
+
+    --sentry: 241 60% 70%;
+    --sentry-foreground: 0 0% 100%;
+
+    /* Page accent palette (dark — slightly brighter) */
+    --accent-amber: 38 95% 58%;
+    --accent-red: 0 78% 64%;
+    --accent-cyan: 189 90% 50%;
+    --accent-emerald: 160 76% 46%;
+    --accent-purple: 270 75% 68%;
+    --accent-violet: 258 88% 72%;
   }
 }
 
@@ -81,10 +99,28 @@
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 
-  /* Smooth scrolling for mobile */
   html {
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
   }
 }
 
@@ -114,6 +150,15 @@
   --color-ring: hsl(var(--ring));
   --color-sentry: hsl(var(--sentry));
   --color-sentry-foreground: hsl(var(--sentry-foreground));
+
+  /* Page accents as Tailwind color utilities */
+  --color-accent-amber: hsl(var(--accent-amber));
+  --color-accent-red: hsl(var(--accent-red));
+  --color-accent-cyan: hsl(var(--accent-cyan));
+  --color-accent-emerald: hsl(var(--accent-emerald));
+  --color-accent-purple: hsl(var(--accent-purple));
+  --color-accent-violet: hsl(var(--accent-violet));
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);

@@ -16,6 +16,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
+import { Banner } from '@/components/banner';
 import { useAuthStore, type User as AuthUser } from '@/stores/useAuthStore';
 import { useToast } from '@/hooks/use-toast';
 
@@ -77,15 +78,14 @@ export function UserPage() {
 
   return (
     <div className="space-y-6 max-w-2xl">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">User Context</h1>
-        <p className="text-muted-foreground mt-1">
-          Attach user identity to Sentry events so you can filter, search, and understand
-          which users are affected by errors.
-        </p>
-      </div>
+      <Banner
+        title="User Context"
+        description="Attach user identity to Sentry events so you can filter, search, and understand which users are affected by errors."
+        icon={User}
+        tone="emerald"
+      />
 
-      <Card className={user ? 'border-green-500/40' : undefined}>
+      <Card className={user ? 'border-green-500/20' : undefined}>
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2">

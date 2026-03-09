@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
+import { Banner } from '@/components/banner';
 
 interface SpanLog {
   name: string;
@@ -143,12 +144,12 @@ export function PerformancePage() {
 
   return (
     <div className="space-y-6 max-w-2xl">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Performance</h1>
-        <p className="text-muted-foreground mt-1">
-          Create Sentry spans and traces. View results in Sentry &gt; Performance &gt; Traces.
-        </p>
-      </div>
+      <Banner
+        title="Performance"
+        description="Create Sentry spans and traces. View results in Sentry > Performance > Traces."
+        icon={Gauge}
+        tone="cyan"
+      />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Card>
@@ -224,10 +225,10 @@ export function PerformancePage() {
         </Card>
       )}
 
-      <Card className="border-sentry/30 bg-sentry/5">
+      <Card className="border-cyan-500/30 bg-cyan-500/5">
         <CardContent className="pt-6">
           <div className="flex gap-3">
-            <Info className="h-4 w-4 text-sentry shrink-0 mt-0.5" />
+            <Info className="h-4 w-4 text-cyan-500 shrink-0 mt-0.5" />
             <div className="text-sm space-y-1">
               <p className="font-medium">Web Vitals are collected automatically</p>
               <p className="text-muted-foreground">

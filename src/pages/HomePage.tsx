@@ -9,10 +9,11 @@
 
 import { useState } from 'react';
 import * as Sentry from '@sentry/react';
-import { MessageSquare, Tag, Hash, Zap, Info } from 'lucide-react';
+import { MessageSquare, Tag, Hash, Zap, Info, Plus, RefreshCw, Minus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Banner } from '@/components/banner';
 import { useToast } from '@/hooks/use-toast';
 
 type SentryLevel = 'debug' | 'info' | 'warning' | 'error' | 'fatal';
@@ -91,12 +92,12 @@ export function HomePage() {
 
   return (
     <div className="space-y-6 max-w-2xl">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Home</h1>
-        <p className="text-muted-foreground mt-1">
-          Explore basic Sentry APIs: messages, context, tags, and manual spans.
-        </p>
-      </div>
+      <Banner
+        title="Home"
+        description="Explore basic Sentry APIs: messages, context, tags, and manual spans."
+        icon={Hash}
+        tone="amber"
+      />
 
       <Card>
         <CardHeader>
@@ -111,10 +112,16 @@ export function HomePage() {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center gap-4">
-            <Button variant="outline" size="icon" onClick={decrement} disabled={count === 0}>−</Button>
+            <Button variant="outline" size="icon" onClick={decrement} disabled={count === 0} className='rounded-full'>
+              <Minus className="h-4 w-4" />
+            </Button>
             <span className="text-4xl font-mono font-bold tabular-nums w-16 text-center">{count}</span>
-            <Button size="icon" onClick={increment}>+</Button>
-            <Button variant="ghost" size="sm" onClick={reset}>Reset</Button>
+            <Button size="icon" onClick={increment} className='rounded-full'>
+              <Plus className="h-4 w-4" />
+            </Button>
+            <Button variant="ghost" size="sm" onClick={reset} className='rounded-full'>
+              <RefreshCw className="h-4 w-4" />
+            </Button>
           </div>
           {count > 0 && count % 5 === 0 && (
             <Badge variant="sentry" className="gap-1">

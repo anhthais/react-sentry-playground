@@ -1,19 +1,20 @@
+/* eslint-disable react-refresh/only-export-components -- shadcn pattern: intentionally co-exports component + variants constant */
 import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const badgeVariants = cva(
-  'inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
+  'inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-1.5 text-xs font-medium leading-none transition-[background-color,color,border-color]',
   {
     variants: {
       variant: {
-        default: 'border-transparent bg-primary text-primary-foreground shadow hover:bg-primary/80',
-        secondary: 'border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80',
-        destructive: 'border-transparent bg-destructive text-destructive-foreground shadow hover:bg-destructive/80',
-        outline: 'text-foreground',
-        sentry: 'border-transparent bg-sentry text-sentry-foreground shadow hover:bg-sentry/80',
-        success: 'border-transparent bg-green-600 text-white shadow hover:bg-green-600/80',
-        warning: 'border-transparent bg-yellow-500 text-white shadow hover:bg-yellow-500/80',
+        default: 'border-primary/20 bg-primary/10 text-primary',
+        secondary: 'border-secondary/30 bg-secondary/60 text-secondary-foreground',
+        destructive: 'border-destructive/25 bg-destructive/10 text-destructive',
+        outline: 'border-border text-foreground',
+        sentry: 'border-sentry/25 bg-sentry/10 text-sentry',
+        success: 'border-green-500/25 bg-green-500/10 text-green-700 dark:text-green-400',
+        warning: 'border-amber-500/25 bg-amber-500/10 text-amber-900 dark:text-amber-300',
       },
     },
     defaultVariants: { variant: 'default' },
